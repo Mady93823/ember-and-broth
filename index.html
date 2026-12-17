@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Ember &amp; Broth: ramen, robata &amp; cocktails · a website concept by
+      NowayTech
+    </title>
+    <meta
+      name="description"
+      content="Spin the table, build a ramen tray and explore a fictional fireside restaurant by the harbour. An interactive NowayTech concept."
+    />
+    <meta property="og:image" content="screenshots/top-desktop.jpg" />
+    <meta name="theme-color" content="#1b1f4b" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link
+      rel="preload"
+      href="assets/fonts/big-shoulders-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#tray">Skip to ordering</a>
+    <div id="intro" hidden aria-hidden="true">
+      <canvas></canvas
+      ><svg viewBox="0 0 64 64">
+        <path
+          pathLength="1"
+          d="M6 36h52Q54 55 32 55T6 36ZM22 60h20M18 30C12 18 29 16 29 4c9 5 13 14 10 19 4-1 6-4 8-7 4 7 3 11 0 14M28 30c-2-4 3-8 4-10 2 5 6 7 4 10"
+        />
+      </svg>
+      <p>Lighting the grill</p>
+    </div>
+    <header></header>
+    <main>
+      <section id="top">
+        <div class="sky"></div>
+        <div class="hero">
+          <div class="kicker"></div>
+          <div class="title">
+            <h1 aria-live="polite"></h1>
+            <span class="tag"></span>
+          </div>
+          <p class="desc"></p>
+          <button class="cta" id="taste">
+            Taste it <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div
+          id="wheel"
+          role="group"
+          aria-label="Signature dishes. Drag or use the arrow keys."
+          tabindex="0"
+        ></div>
+        <div class="turn">
+          <button aria-label="Previous dish">←</button>
+          <div class="counter"></div>
+          <button aria-label="Next dish">→</button>
+        </div>
+      </section>
+      <section id="tray" class="pad">
+        <div class="kicker">01 / The order</div>
+        <h2>Build your tray</h2>
+        <div class="tabbar"></div>
+        <div class="choices"></div>
+        <div class="order">
+          <div class="printer">
+            <div class="receipt">
+              <b>Ember &amp; Broth</b><small>Harbour kitchen · No. 018</small>
+              <div id="lines"></div>
+              <div class="total" aria-live="polite"></div>
+            </div>
+            <button id="preorder" class="cta" disabled>
+              Add to my reservation ↗
+            </button>
+          </div>
+          <div class="wood"></div>
+        </div>
+        <div id="trayNote" role="status"></div>
+      </section>
+      <section id="drinks" class="track dark">
+        <div class="pin">
+          <div class="kicker">02 / Behind the bar</div>
+          <h2>Pour me something <em>smoky</em></h2>
+          <svg class="ribbon" viewBox="0 0 1500 280" aria-hidden="true">
+            <defs>
+              <path
+                id="wave"
+                d="M-1200 140q260 -165 520 0t520 0t520 0t520 0t520 0t520 0t520 0t520 0"
+              />
+            </defs>
+            <text><textPath href="#wave"></textPath></text>
+          </svg>
+          <div class="arc"></div>
+          <div class="meter">
+            <button aria-label="Previous drink">←</button><output></output
+            ><button aria-label="Next drink">→</button>
+          </div>
+        </div>
+      </section>
+      <section id="kitchen" class="dark">
+        <div class="heat"></div>
+        <canvas></canvas>
+        <div class="motto">
+          <div class="kicker">03 / The kitchen</div>
+          <h2>Slow broth.<br /><i>Fast fire.</i><br />Honest bowls.</h2>
+        </div>
+        <div class="rail"></div>
+      </section>
+      <section id="menu" class="track">
+        <div class="pin">
+          <div class="kicker">04 / The menu</div>
+          <h2>Lift the board</h2>
+          <div class="board">
+            <div class="tabs"></div>
+            <div class="sheets"></div>
+            <div class="coils"></div>
+          </div>
+        </div>
+      </section>
+      <section id="inside" class="pad">
+        <div class="kicker">05 / A closer look</div>
+        <h2>Inside Ember &amp; Broth</h2>
+        <div class="panels"></div>
+      </section>
+      <section id="stations" class="dark" aria-label="Charcoal and broth">
+        <button
+          class="divider"
+          role="slider"
+          aria-label="Reveal charcoal grill"
+          aria-valuemin="8"
+          aria-valuemax="92"
+          aria-valuenow="50"
+        >
+          ↔
+        </button>
+      </section>
+      <section id="offers" class="pad">
+        <div class="kicker">07 / At the counter</div>
+        <h2>Today’s tickets</h2>
+        <div class="stack"></div>
+        <button class="outline" id="tear">
+          Tear for next offer <span>→</span>
+        </button>
+      </section>
+      <section id="nights" class="dark">
+        <div class="kicker">08 / After hours</div>
+        <h2>Every night has a flavour</h2>
+        <div class="strand"></div>
+        <div class="photos"></div>
+        <button id="pause" class="outline">Pause</button>
+      </section>
+      <section id="book" class="pad">
+        <div class="booking">
+          <form autocomplete="off">
+            <div class="cover">
+              <div class="kicker">09 / Reservations</div>
+              <h2>Reserve a table</h2>
+            </div>
+            <fieldset>
+              <legend>Date</legend>
+              <div class="dates"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Time</legend>
+              <div class="times"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Choose your seat</legend>
+              <div class="zones"></div>
+            </fieldset>
+            <div class="guests">
+              Guests <button type="button" aria-label="Remove guest">−</button
+              ><output>2</output
+              ><button type="button" aria-label="Add guest">+</button>
+            </div>
+            <div class="identity">
+              <label
+                >Name<input
+                  required
+                  minlength="2"
+                  placeholder="Your name"
+                  maxlength="45" /></label
+              ><label
+                >Phone<input
+                  type="tel"
+                  required
+                  pattern="[+]?[0-9 ]{7,18}"
+                  maxlength="18"
+                  placeholder="Phone number"
+              /></label>
+            </div>
+            <button class="cta">Reserve my table ↗</button
+            ><small class="validation" role="status"
+              >Concept only · No booking will be sent.</small
+            >
+          </form>
+          <div class="seat"><div class="pass" aria-live="polite"></div></div>
+        </div>
+      </section>
+      <section id="nowaytech" class="pad">
+        <div class="promo dark">
+          <div class="kicker">Want a site like this?</div>
+          <h2>Your restaurant deserves this website.</h2>
+          <p>
+            Menus that flip, tables that spin, reservations in one screen. Built
+            by NowayTech.
+          </p>
+          <a class="cta">Chat on WhatsApp ↗</a>
+          <div class="social"></div>
+          <aside>Comment “MENU”<small>for the repo + build guide</small></aside>
+        </div>
+      </section>
+    </main>
+    <footer></footer>
+    <noscript>Please enable JavaScript to explore Ember &amp; Broth.</noscript>
+  </body>
+</html>
